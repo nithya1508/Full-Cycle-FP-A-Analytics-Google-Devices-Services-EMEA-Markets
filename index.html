@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Google Devices & Services EMEA — Finance Analytics</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #070b14;
+    --surface: #0f1623;
+    --card: #141d2e;
+    --border: #1e2d45;
+    --accent: #38bdf8;
+    --green: #22c55e;
+    --orange: #f59e0b;
+    --purple: #a78bfa;
+    --red: #ef4444;
+    --text: #e2e8f0;
+    --muted: #64748b;
+    --mono: 'Space Mono', monospace;
+    --sans: 'DM Sans', sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: var(--bg); color: var(--text); font-family: var(--sans); min-height: 100vh; }
+
+  /* HERO */
+  .hero {
+    background: linear-gradient(135deg, #070b14 0%, #0c1525 50%, #091420 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(56,189,248,0.07) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(56,189,248,0.1);
+    border: 1px solid rgba(56,189,248,0.3);
+    color: var(--accent);
+    font-family: var(--mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.12em;
+    padding: 0.3rem 0.9rem;
+    border-radius: 2px;
+    margin-bottom: 1.4rem;
+    text-transform: uppercase;
+  }
+  .hero h1 {
+    font-family: var(--sans);
+    font-size: clamp(1.6rem, 3vw, 2.6rem);
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 0.8rem;
+    letter-spacing: -0.02em;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero p { color: var(--muted); font-size: 0.95rem; max-width: 560px; margin: 0 auto 1.8rem; line-height: 1.6; }
+  .tags { display: flex; gap: 0.5rem; justify-content: center; flex-wrap: wrap; }
+  .tag {
+    font-family: var(--mono); font-size: 0.68rem;
+    background: var(--card); border: 1px solid var(--border);
+    padding: 0.25rem 0.7rem; border-radius: 2px; color: var(--muted);
+  }
+
+  /* KPI GRID */
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 1px;
+    background: var(--border);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
+  .kpi {
+    background: var(--surface);
+    padding: 1.4rem 1.2rem;
+    text-align: center;
+  }
+  .kpi-val {
+    font-family: var(--mono);
+    font-size: 1.8rem;
+    font-weight: 700;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+  }
+  .kpi-label { font-size: 0.72rem; color: var(--muted); letter-spacing: 0.05em; text-transform: uppercase; }
+
+  /* MAIN */
+  main { max-width: 1280px; margin: 0 auto; padding: 2.5rem 1.5rem; }
+
+  /* SECTION */
+  .section { margin-bottom: 3rem; }
+  .section-header {
+    display: flex; align-items: baseline; gap: 1rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.7rem;
+  }
+  .section-header h2 { font-size: 1rem; font-weight: 600; color: var(--text); }
+  .section-num {
+    font-family: var(--mono); font-size: 0.7rem;
+    color: var(--accent); background: rgba(56,189,248,0.08);
+    padding: 0.15rem 0.5rem; border-radius: 2px;
+  }
+  .section-desc { font-size: 0.8rem; color: var(--muted); margin-left: auto; }
+
+  /* CHARTS */
+  .chart-full { width: 100%; border-radius: 4px; border: 1px solid var(--border); display: block; }
+  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .chart-grid img { width: 100%; border-radius: 4px; border: 1px solid var(--border); }
+
+  /* SKILLS TABLE */
+  .skills-table { width: 100%; border-collapse: collapse; font-size: 0.82rem; }
+  .skills-table th {
+    text-align: left; padding: 0.6rem 1rem;
+    background: var(--card); color: var(--muted);
+    font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.08em;
+    border-bottom: 1px solid var(--border);
+  }
+  .skills-table td {
+    padding: 0.65rem 1rem;
+    border-bottom: 1px solid rgba(30,45,69,0.5);
+    vertical-align: top;
+  }
+  .skills-table tr:hover td { background: rgba(56,189,248,0.03); }
+  .pill {
+    display: inline-block; font-family: var(--mono); font-size: 0.65rem;
+    padding: 0.15rem 0.5rem; border-radius: 2px; margin: 0.1rem;
+  }
+  .pill-blue   { background: rgba(56,189,248,0.12);  color: var(--accent); border: 1px solid rgba(56,189,248,0.25); }
+  .pill-green  { background: rgba(34,197,94,0.12);   color: var(--green);  border: 1px solid rgba(34,197,94,0.25); }
+  .pill-orange { background: rgba(245,158,11,0.12);  color: var(--orange); border: 1px solid rgba(245,158,11,0.25); }
+  .pill-purple { background: rgba(167,139,250,0.12); color: var(--purple); border: 1px solid rgba(167,139,250,0.25); }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 2rem;
+    font-family: var(--mono); font-size: 0.7rem; color: var(--muted);
+    border-top: 1px solid var(--border);
+  }
+  footer a { color: var(--accent); text-decoration: none; }
+
+  @media (max-width: 700px) {
+    .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    .chart-grid { grid-template-columns: 1fr; }
+    .section-desc { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="hero">
+  <div class="badge">Portfolio Project — Finance Analyst, Google Devices & Services EMEA</div>
+  <h1>EMEA Devices & Services<br><span>Finance Analytics System</span></h1>
+  <p>End-to-end FP&A, partner economics, ROAS analysis, and accruals management — built with Python and SQL to mirror Google's Devices & Services EMEA finance function.</p>
+  <div class="tags">
+    <span class="tag">Python</span><span class="tag">SQL</span><span class="tag">pandas</span>
+    <span class="tag">scikit-learn</span><span class="tag">matplotlib</span>
+    <span class="tag">FP&A</span><span class="tag">ROAS</span><span class="tag">Accruals</span>
+    <span class="tag">Variance Analysis</span>
+  </div>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi"><div class="kpi-val" style="color:var(--accent)">$4.17B</div><div class="kpi-label">Total EMEA Revenue</div></div>
+  <div class="kpi"><div class="kpi-val" style="color:var(--green)">25.0%</div><div class="kpi-label">GP Margin</div></div>
+  <div class="kpi"><div class="kpi-val" style="color:var(--orange)">93.5%</div><div class="kpi-label">Forecast Accuracy</div></div>
+  <div class="kpi"><div class="kpi-val" style="color:var(--purple)">6,303</div><div class="kpi-label">Partner Data Points</div></div>
+  <div class="kpi"><div class="kpi-val" style="color:var(--red)">48</div><div class="kpi-label">Stale Accruals Flagged</div></div>
+</div>
+
+<main>
+
+  <!-- Executive Dashboard -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2>Executive KPI Dashboard</h2>
+      <span class="section-desc">python/05_executive_dashboard.py</span>
+    </div>
+    <img src="executive_dashboard.png" class="chart-full" alt="Executive Dashboard">
+  </section>
+
+  <!-- Variance Analysis -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2>Variance Analysis & Forecast Accuracy</h2>
+      <span class="section-desc">sql/03 · python/01</span>
+    </div>
+    <img src="variance_analysis.png" class="chart-full" alt="Variance Analysis">
+  </section>
+
+  <!-- Partner -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2>Partner Economics & Retail/Carrier Profitability</h2>
+      <span class="section-desc">sql/02 · python/02</span>
+    </div>
+    <div class="chart-grid">
+      <img src="partner_profitability.png" alt="Partner Profitability">
+      <img src="promo_efficiency.png" alt="Promo Efficiency">
+    </div>
+  </section>
+
+  <!-- ROAS -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2>ROAS & Incrementality Analysis</h2>
+      <span class="section-desc">sql/04 · python/03</span>
+    </div>
+    <img src="roas_analysis.png" class="chart-full" alt="ROAS Analysis">
+  </section>
+
+  <!-- Accruals -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2>Accruals Management & Governance</h2>
+      <span class="section-desc">sql/05 · python/04</span>
+    </div>
+    <img src="accruals_dashboard.png" class="chart-full" alt="Accruals Dashboard">
+  </section>
+
+  <!-- JD Mapping -->
+  <section class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2>JD Competency Mapping</h2>
+    </div>
+    <table class="skills-table">
+      <thead>
+        <tr>
+          <th>Google JD Requirement</th>
+          <th>Implementation</th>
+          <th>Tools Used</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Full-cycle FP&A: budgeting, forecasting, accruals</td>
+          <td>Monthly variance analysis, MAPE scoring, YTD pacing, scenario models</td>
+          <td><span class="pill pill-blue">SQL</span><span class="pill pill-blue">Python</span><span class="pill pill-orange">pandas</span></td>
+        </tr>
+        <tr>
+          <td>Retail/carrier partner economics & contract risk</td>
+          <td>GP waterfall, partner health score, promo ROI, at-risk flagging</td>
+          <td><span class="pill pill-blue">SQL</span><span class="pill pill-green">matplotlib</span></td>
+        </tr>
+        <tr>
+          <td>ROAS & incrementality analysis</td>
+          <td>OLS marginal ROAS model, budget reallocation engine, heatmap</td>
+          <td><span class="pill pill-purple">scikit-learn</span><span class="pill pill-blue">SQL</span></td>
+        </tr>
+        <tr>
+          <td>Accruals management & governance guardrails</td>
+          <td>Stale accrual detection, close readiness report, over/under flagging</td>
+          <td><span class="pill pill-blue">SQL</span><span class="pill pill-orange">pandas</span></td>
+        </tr>
+        <tr>
+          <td>Data infrastructure & executive dashboards</td>
+          <td>Single-page KPI dashboard, scalable CSV pipelines, modular scripts</td>
+          <td><span class="pill pill-green">matplotlib</span><span class="pill pill-blue">Python</span></td>
+        </tr>
+        <tr>
+          <td>SQL + programmatic tooling (BigQuery / SAP compatible)</td>
+          <td>5 SQL files with window functions, CTEs, scenario models — BigQuery syntax</td>
+          <td><span class="pill pill-blue">SQL</span><span class="pill pill-orange">PostgreSQL</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+</main>
+
+<footer>
+  Nithyashree Babu &nbsp;·&nbsp; MSc Business Analytics, University of Leeds &nbsp;·&nbsp;
+  <a href="mailto:nithyashreebabu2000@gmail.com">nithyashreebabu2000@gmail.com</a><br><br>
+  All data is synthetically generated for portfolio demonstration purposes.
+</footer>
+</body>
+</html>
