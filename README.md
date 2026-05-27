@@ -121,4 +121,4 @@ python python/05_executive_dashboard.py
 
 ---
 
-*All data is synthetically generated for portfolio demonstration purposes.*
+*All the data were synthetically generated for demonstration purposes.*
