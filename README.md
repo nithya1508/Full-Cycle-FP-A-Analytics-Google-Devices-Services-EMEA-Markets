@@ -8,16 +8,9 @@
 
 ## Project Overview
 
-End-to-end FP&A analytics system mirroring the Google Devices & Services EMEA Finance function. Built to demonstrate every technical and analytical competency in the JD:
+End-to-end FP&A analytics system
 
-| JD Requirement | This Project |
-|---|---|
-| Full-cycle FP&A: budgeting, forecasting, variance analysis | `sql/03` · `python/01` |
-| Retail/carrier partner economics & pricing strategy | `sql/02` · `python/02` |
-| ROAS & incrementality analysis | `sql/04` · `python/03` |
-| Accruals management & governance guardrails | `sql/05` · `python/04` |
-| Executive dashboards & data infrastructure | `python/05` · `dashboard/` |
-| SQL + Python tooling (SAP, BigQuery-compatible) | All SQL files |
+<img width="1440" height="1014" alt="image" src="https://github.com/user-attachments/assets/c4f97dac-f2b8-409a-8266-fa62d9d28dbd" />
 
 ---
 
